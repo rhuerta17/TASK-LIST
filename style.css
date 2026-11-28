@@ -1,0 +1,317 @@
+:root {
+  --azul-fondo: #2b5cff;
+  --azul-principal: #2b5cff;
+  --scroll-pista: #bae6ff;
+  --scroll-barra: #33b1ff;
+  --texto: #161616;
+  --borde: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box; /*Especifica el comportamiento de las propiedades 'width' y 'height'.*/
+  margin: 0; /*Propiedad abreviada para establecer valores para el grosor del área de margen. Si se omite left, es lo mismo que right. Si se omite bottom, es lo mismo que top; si se omite right, es lo mismo que top. Se permiten valores negativos para las propiedades de margen, pero puede haber límites específicos según la implementación.*/
+  padding: 0; /*Propiedad abreviada para establecer valores del grosor del área de relleno. Si se omite left, es igual que right. Si se omite bottom, es igual que top; si se omite right, es igual que top. El valor no puede ser negativo.*/
+}
+
+body {
+  min-height: 100vh; /*Permite a los autores limitar la altura del contenido a un cierto rango.*/
+  background: var(--azul-fondo); /*Propiedad abreviada para establecer la mayoría de las propiedades de fondo en un mismo lugar en la hoja de estilo.*/
+  font-family: "IBM Plex Sans", Arial, sans-serif; /*Especifica una lista prioritaria de nombres de familias de fuentes o nombres de familias genéricas. Un agente de usuario recorre la lista de nombres de familia hasta que encuentra una fuente disponible que contenga un glifo para el carácter que se va a renderizar.*/
+  display: flex; /*En combinación con 'float' y 'position', determina el tipo de caja o cajas que se generan para un elemento.
+*/
+  justify-content: center; /*Alinea los elementos flexibles a lo largo del eje principal de la línea actual del contenedor flex.*/
+  align-items: flex-start; /*Alinea los elementos flexibles a lo largo del eje transversal de la línea actual del contenedor flex.*/
+  padding-top: 80px; /*Propiedad abreviada para establecer los valores del grosor del área de relleno. Si se omite la izquierda, es igual que la derecha. Si se omite la parte inferior, es igual que la parte superior, si se omite la derecha, es igual que la parte superior. El valor no puede ser negativo.*/
+}
+
+/* Tarjeta blanca: 40% del ancho */
+.contenedor {
+  width: 40%; /*Especifica el ancho del área de contenido, del área de relleno o del área del borde (dependiendo de 'box-sizing') de ciertos cuadros.*/
+  min-width: 340px; /*Permite a los autores limitar el ancho del contenido a un cierto rango.*/
+  background: #fff;
+  padding: 20px; /*Propiedad abreviada para establecer valores del grosor del área de relleno. Si se omite left, es igual que right. Si se omite bottom, es igual que top; si se omite right, es igual que top. El valor no puede ser negativo.*/
+}
+
+.titulo {
+  color: var(--azul-principal); /*Establece el color del texto de un elemento*/
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 20px; /*Propiedad abreviada para establecer valores del grosor del área de margen. Si se omite el valor izquierdo, es igual al derecho. Si se omite el valor inferior, es igual al superior; si se omite el derecho, es igual al superior. Se permiten valores negativos para las propiedades de margen, pero puede haber límites específicos según la implementación.*/
+}
+
+/* Formulario: input 75% + separación de 20px */
+.formulario {
+  display: flex; /*En combinación con 'float' y 'position', determina el tipo de caja o cajas que se generan para un elemento.*/
+  gap: 20px; /*La propiedad CSS gap es una propiedad abreviada para row-gap y column-gap que especifica los espacios entre filas y columnas de la cuadrícula.*/
+  margin-top: 40px;       /* 20px + 40px = 60px bajo el título */
+  margin-bottom: 20px;
+}
+
+.formulario input {
+  width: 75%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border: 2px solid var(--scroll-barra);
+  border-radius: 4px;
+  outline: none; /*Propiedad abreviada para 'outline-style', 'outline-width' y 'outline-color'.*/
+}
+
+.formulario input:focus {
+  box-shadow: 0 0 0 3px var(--scroll-pista); /*Adjunta una o más sombras al cuadro. La propiedad es una lista separada por comas de sombras, cada una especificada por 2-4 valores de longitud, un color opcional y una palabra clave 'inset' opcional. Las longitudes omitidas son 0; los colores omitidos son elegidos por el agente de usuario.*/
+}
+
+.btn-anadir {
+  flex: 1; /*Especifica los componentes de una longitud flexible: el factor de crecimiento flexible y el factor de reducción flexible, y la base flexible.*/
+  background: var(--azul-principal);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer; /*Permite controlar la apariencia del cursor en un elemento*/
+  transition: background 0.2s; /*La propiedad abreviada combina cuatro de las propiedades de transición en una sola propiedad.*/
+}
+
+.btn-anadir:hover {
+  background: #1f46cc;
+}
+
+/* Lista con scroll */
+.lista {
+  list-style: none;
+  max-height: 260px;       /* ~5 tareas de 50px */
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-barra) var(--scroll-pista);
+}
+
+.lista::-webkit-scrollbar {
+  width: 8px;
+}
+.lista::-webkit-scrollbar-track {
+  background: var(--scroll-pista);
+  border-radius: 4px;
+}
+.lista::-webkit-scrollbar-thumb {
+  background: var(--scroll-barra);
+  border-radius: 4px;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;            /* separación de 50px entre tareas */
+}
+
+.tarea input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.tarea .texto {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto);
+  word-break: break-word;
+}
+
+.tarea.completada .texto {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.btn-eliminar {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto);
+}
+
+.btn-eliminar:hover {
+  background: #ffe5e5;
+  border-color: #ff8a8a;
+}
+
+.btn-eliminar svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vacio {
+  color: #8d8d8d;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+@media (max-width: 700px) {
+  .contenedor {
+    width: 92%;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--azul-fondo);
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+/* Tarjeta blanca: 40% del ancho */
+.contenedor {
+  width: 40%;
+  min-width: 340px;
+  background: #fff;
+  padding: 20px;
+}
+
+.titulo {
+  color: var(--azul-principal);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Formulario: input 75% + separación de 20px */
+.formulario {
+  display: flex;
+  gap: 20px;
+  margin-top: 40px;       /* 20px + 40px = 60px bajo el título */
+  margin-bottom: 20px;
+}
+
+.formulario input {
+  width: 75%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border: 2px solid var(--scroll-barra);
+  border-radius: 4px;
+  outline: none;
+}
+
+.formulario input:focus {
+  box-shadow: 0 0 0 3px var(--scroll-pista);
+}
+
+.btn-anadir {
+  flex: 1;
+  background: var(--azul-principal);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-anadir:hover {
+  background: #1f46cc;
+}
+
+/* Lista con scroll */
+.lista {
+  list-style: none;
+  max-height: 260px;       /* ~5 tareas de 50px */
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-barra) var(--scroll-pista);
+}
+
+.lista::-webkit-scrollbar {
+  width: 8px;
+}
+.lista::-webkit-scrollbar-track {
+  background: var(--scroll-pista);
+  border-radius: 4px;
+}
+.lista::-webkit-scrollbar-thumb {
+  background: var(--scroll-barra);
+  border-radius: 4px;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;            /* separación de 50px entre tareas */
+}
+
+.tarea input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.tarea .texto {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto);
+  word-break: break-word;
+}
+
+.tarea.completada .texto {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.btn-eliminar {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto);
+}
+
+.btn-eliminar:hover {
+  background: #ffe5e5;
+  border-color: #ff8a8a;
+}
+
+.btn-eliminar svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vacio {
+  color: #8d8d8d;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+@media (max-width: 700px) {
+  .contenedor {
+    width: 92%;
+  }
+}
